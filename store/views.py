@@ -1,3 +1,7 @@
+from django.contrib.auth.decorators import login_required
+from django.db import OperationalError
+from .forms import Delivery, BirthDate
+from .services import purchase, cancel
 from .promotions import promotion, OrderError
 from django.views.decorators.http import require_POST
 from decimal import Decimal
@@ -112,3 +116,56 @@ def apply_code(request):
             request.session["promo"] = code
             messages.success(request, "Промокод применён.")
     return redirect("basket")
+
+
+@login_required(login_url="login")
+def checkout(request):
+    data = basket_data(request)
+    if not data["rows"]:
+        messages.info(request, "Ваша корзина пуста.")
+        return redirect("basket")
+    form = Delivery(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        try:
+            order = purchase(request.user, form, request.session["basket"], data["code"])
+        except OrderError as exc:
+            messages.error(request, str(exc))
+            return redirect("basket")
+        except OperationalError:
+            messages.error(request, "Магазин занят. Проверьте заказы и повторите попытку.")
+            return redirect("orders")
+        request.session.pop("basket", None)
+        request.session.pop("promo", None)
+        messages.success(request, "Заказ оформлен.")
+        return redirect("order", pk=order.pk)
+    return render(request, "checkout.html", {**data, "form": form})
+
+
+@login_required(login_url="login")
+def orders(request):
+    purchases = request.user.orders.prefetch_related("items")
+    date_form = None
+    if not request.user.birth_date:
+        date_form = BirthDate(request.POST if request.method == "POST" else None, instance=request.user)
+        if request.method == "POST" and date_form.is_valid():
+            date_form.save()
+            messages.success(request, "Дата рождения сохранена.")
+            return redirect("orders")
+    return render(request, "orders.html", {"orders": purchases, "date_form": date_form})
+
+
+@login_required(login_url="login")
+def order(request, pk):
+    current = get_object_or_404(request.user.orders.prefetch_related("items__book"), pk=pk)
+    return render(request, "order.html", {"order": current})
+
+
+@login_required(login_url="login")
+@require_POST
+def cancel_order(request, pk):
+    current = get_object_or_404(request.user.orders, pk=pk)
+    if cancel(current):
+        messages.info(request, "Заказ отменён. Книги возвращены на склад.")
+    else:
+        messages.error(request, "Отменить можно только новый заказ.")
+    return redirect("order", pk=pk)

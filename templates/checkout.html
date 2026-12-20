@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Оформление заказа</h1>
+<section class="split">
+<form class="panel" method="post" novalidate>{% csrf_token %}{{ form.as_p }}
+<button>Подтвердить заказ</button></form>
+<div>{% for row in rows %}<div class="row"><strong>{{ row.book }} × {{ row.quantity }}</strong>{{ row.total }} ₽</div>{% endfor %}
+{% if code %}<p>{{ code }} · скидка {{ saving }} ₽</p>{% endif %}
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<h2>К оплате · {{ due }} ₽</h2><a href="/basket/">← В корзину</a></div>
+</section>{% endblock %}

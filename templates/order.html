@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/orders/">← Мои заказы</a>
+<h1>{{ order }}</h1><h2>{{ order.get_status_display }}</h2>
+<p>{{ order.recipient }} · {{ order.phone }} · {{ order.address }}</p>
+{% for line in order.items.all %}
+<div class="row"><strong>{{ line.book }}</strong>{{ line.price }} ₽ × {{ line.quantity }} = {{ line.total }} ₽</div>
+{% endfor %}
+{% if order.code %}<p>Скидка по коду {{ order.code }} · {{ order.discount }} ₽</p>{% endif %}
+<h2>Итого · {{ order.total }} ₽</h2>
+{% if order.status == "new" %}
+<form method="post" action="{% url 'cancel' order.pk %}">{% csrf_token %}
+<button>Отменить заказ</button></form>
+{% endif %}
+{% endblock %}
