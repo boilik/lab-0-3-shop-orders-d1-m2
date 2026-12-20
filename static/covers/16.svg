@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="600" viewBox="0 0 420 600">
+<rect width="420" height="600" fill="#1b584e"/>
+<g fill="#f7e7b6" font-family="Georgia, serif">
+<text x="34" y="58" font-size="21" letter-spacing="2">Яна Лето</text>
+<text x="32" y="143" font-size="47">Зелёный</text>
+<text x="32" y="195" font-size="47">берег</text>
+<circle cx="185" cy="328" r="111" fill="#f5a78c"/>
+<g fill="none" stroke="#f7e7b6" stroke-width="3"><path d="M0 390 Q 80 180 420 405"/>
+<path d="M0 398 Q 80 196 420 412"/>
+<path d="M0 406 Q 80 212 420 419"/>
+<path d="M0 414 Q 80 228 420 426"/>
+<path d="M0 422 Q 80 244 420 433"/>
+<path d="M0 430 Q 80 260 420 440"/>
+<path d="M0 438 Q 80 276 420 447"/>
+<path d="M0 446 Q 80 292 420 454"/>
+<path d="M0 454 Q 80 308 420 461"/>
+<path d="M0 462 Q 80 324 420 468"/>
+<path d="M0 470 Q 80 340 420 475"/>
+<path d="M0 478 Q 80 356 420 482"/>
+<path d="M0 486 Q 80 372 420 489"/>
+<path d="M0 494 Q 80 388 420 496"/>
+<path d="M0 502 Q 80 404 420 503"/>
+<path d="M0 510 Q 80 420 420 510"/>
+<path d="M0 518 Q 80 436 420 517"/>
+<path d="M0 526 Q 80 452 420 524"/></g>
+<text x="34" y="573" font-size="16" letter-spacing="6">ПОЛКА   /   16</text></g>
+<rect width="12" height="600" fill="#141414" opacity=".14"/></svg>

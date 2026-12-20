@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="600" viewBox="0 0 420 600">
+<rect width="420" height="600" fill="#1b584e"/>
+<g fill="#f7e7b6" font-family="Georgia, serif">
+<text x="34" y="58" font-size="21" letter-spacing="2">Вера Соколова</text>
+<text x="32" y="143" font-size="47">Глубина</text>
+<text x="32" y="195" font-size="47">резкости</text>
+<circle cx="293" cy="328" r="111" fill="#f5a78c"/>
+<g fill="none" stroke="#f7e7b6" stroke-width="3"><path d="M0 390 Q 125 345 420 405"/>
+<path d="M0 398 Q 125 361 420 412"/>
+<path d="M0 406 Q 125 377 420 419"/>
+<path d="M0 414 Q 125 393 420 426"/>
+<path d="M0 422 Q 125 409 420 433"/>
+<path d="M0 430 Q 125 425 420 440"/>
+<path d="M0 438 Q 125 441 420 447"/>
+<path d="M0 446 Q 125 457 420 454"/>
+<path d="M0 454 Q 125 473 420 461"/>
+<path d="M0 462 Q 125 489 420 468"/>
+<path d="M0 470 Q 125 505 420 475"/>
+<path d="M0 478 Q 125 521 420 482"/>
+<path d="M0 486 Q 125 537 420 489"/>
+<path d="M0 494 Q 125 553 420 496"/>
+<path d="M0 502 Q 125 569 420 503"/>
+<path d="M0 510 Q 125 585 420 510"/>
+<path d="M0 518 Q 125 601 420 517"/>
+<path d="M0 526 Q 125 617 420 524"/></g>
+<text x="34" y="573" font-size="16" letter-spacing="6">ПОЛКА   /   04</text></g>
+<rect width="12" height="600" fill="#141414" opacity=".14"/></svg>

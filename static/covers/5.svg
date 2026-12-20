@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="600" viewBox="0 0 420 600">
+<rect width="420" height="600" fill="#dfcdb9"/>
+<g fill="#402156" font-family="Georgia, serif">
+<text x="34" y="58" font-size="21" letter-spacing="2">Ян Северин</text>
+<text x="32" y="143" font-size="47">Пятая</text>
+<text x="32" y="195" font-size="47">станция</text>
+<circle cx="144" cy="348" r="78" fill="#b94334"/>
+<g fill="none" stroke="#402156" stroke-width="3"><path d="M0 390 Q 145 400 420 405"/>
+<path d="M0 398 Q 145 416 420 412"/>
+<path d="M0 406 Q 145 432 420 419"/>
+<path d="M0 414 Q 145 448 420 426"/>
+<path d="M0 422 Q 145 464 420 433"/>
+<path d="M0 430 Q 145 480 420 440"/>
+<path d="M0 438 Q 145 496 420 447"/>
+<path d="M0 446 Q 145 512 420 454"/>
+<path d="M0 454 Q 145 528 420 461"/>
+<path d="M0 462 Q 145 544 420 468"/>
+<path d="M0 470 Q 145 560 420 475"/>
+<path d="M0 478 Q 145 576 420 482"/>
+<path d="M0 486 Q 145 592 420 489"/>
+<path d="M0 494 Q 145 608 420 496"/>
+<path d="M0 502 Q 145 624 420 503"/>
+<path d="M0 510 Q 145 640 420 510"/>
+<path d="M0 518 Q 145 656 420 517"/>
+<path d="M0 526 Q 145 672 420 524"/></g>
+<text x="34" y="573" font-size="16" letter-spacing="6">ПОЛКА   /   05</text></g>
+<rect width="12" height="600" fill="#141414" opacity=".14"/></svg>
