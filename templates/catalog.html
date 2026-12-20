@@ -1,7 +1,34 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="hero"><small>КНИЖНЫЙ МАГАЗИН</small><h1>Выберите книгу</h1></div>
-{% block filters %}{% endblock %}
+<form class="filters" method="get">
+<input name="q" aria-label="Поиск" placeholder="Книга или автор" value="{{ request.GET.q }}">
+<select name="genre" aria-label="Все жанры">
+<option value="">Все жанры</option>
+{% for obj in genres %}{% with value=obj.pk|stringformat:"s" %}
+<option value="{{ value }}" {% if request.GET.genre == value %}selected{% endif %}>{{ obj }}</option>
+{% endwith %}{% endfor %}
+</select>
+<select name="authors" aria-label="Все авторы">
+<option value="">Все авторы</option>
+{% for obj in authors %}{% with value=obj.pk|stringformat:"s" %}
+<option value="{{ value }}" {% if request.GET.authors == value %}selected{% endif %}>{{ obj }}</option>
+{% endwith %}{% endfor %}
+</select>
+<select name="year" aria-label="Все годы">
+<option value="">Все годы</option>
+{% for obj in years %}{% with value=obj|stringformat:"s" %}
+<option value="{{ value }}" {% if request.GET.year == value %}selected{% endif %}>{{ obj }}</option>
+{% endwith %}{% endfor %}
+</select>
+<select name="sort" aria-label="Порядок">
+<option value="">По подборке</option>
+<option value="cheap" {% if request.GET.sort == "cheap" %}selected{% endif %}>Дешевле</option>
+<option value="dear" {% if request.GET.sort == "dear" %}selected{% endif %}>Дороже</option>
+<option value="recent" {% if request.GET.sort == "recent" %}selected{% endif %}>Новинки</option>
+<option value="title" {% if request.GET.sort == "title" %}selected{% endif %}>По алфавиту</option>
+</select><button>Найти</button>
+</form>
 <div class="head"><h2>Каталог</h2><span>Найдено книг: {{ page.paginator.count }}</span></div>
 <section class="grid">
 {% for book in page %}
