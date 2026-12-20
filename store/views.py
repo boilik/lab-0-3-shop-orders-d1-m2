@@ -1,3 +1,5 @@
+from django.views.decorators.http import require_POST
+from decimal import Decimal
 from django.contrib import messages
 from django.contrib.auth import login
 from django.shortcuts import redirect
@@ -43,3 +45,41 @@ def signup(request):
         messages.success(request, "Добро пожаловать на Полку!")
         return redirect("catalog")
     return render(request, "signup.html", {"form": form})
+
+
+def basket_data(request):
+    cart = request.session.get("basket", {})
+    rows = []
+    for book in Book.objects.filter(pk__in=cart).order_by("pk"):
+        quantity = cart[str(book.pk)]
+        rows.append({"book": book, "quantity": quantity, "total": book.price * quantity})
+    total = sum((row["total"] for row in rows), Decimal("0"))
+    return {"rows": rows, "total": total}
+
+
+def basket(request):
+    return render(request, "basket.html", basket_data(request))
+
+
+@require_POST
+def update(request, pk):
+    book = get_object_or_404(Book, pk=pk)
+    cart = request.session.get("basket", {})
+    key = str(pk)
+    action = request.POST.get("action")
+    value = request.POST.get("quantity", "")
+    if action == "remove":
+        cart.pop(key, None)
+    elif not (value.isascii() and value.isdigit() and len(value) <= 6 and int(value) > 0):
+        messages.error(request, "Укажите целое количество от 1 до 999999.")
+    else:
+        count = int(value) + (cart.get(key, 0) if action != "replace" else 0)
+        if count > book.stock:
+            messages.error(request, f"Доступно только {book.stock} шт. Количество не изменилось.")
+        else:
+            cart[key] = count
+            messages.success(request, "Корзина обновлена.")
+    request.session["basket"] = cart
+    if not cart:
+        request.session.pop("promo", None)
+    return redirect("basket")

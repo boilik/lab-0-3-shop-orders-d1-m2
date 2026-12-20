@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Корзина</h1>
+{% for row in rows %}
+<div class="row">
+<strong><a href="{% url 'book' row.book.pk %}">{{ row.book }}</a></strong>
+<form method="post" action="{% url 'update' row.book.pk %}" novalidate>
+{% csrf_token %}
+<input type="number" aria-label="Количество" name="quantity" min="1" value="{{ row.quantity }}">
+<button name="action" value="replace">Обновить</button>
+<button name="action" value="remove">Удалить</button>
+</form>
+<b>{{ row.total }} ₽</b>
+</div>
+{% empty %}<p>Ваша корзина пуста. <a href="/">Перейти к книгам →</a></p>{% endfor %}
+{% if rows %}<h2>Сумма книг · {{ total }} ₽</h2>{% endif %}
+{% endblock %}

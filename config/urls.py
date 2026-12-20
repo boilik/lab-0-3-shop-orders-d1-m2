@@ -12,4 +12,6 @@ urlpatterns = [
     path("login/", LoginView.as_view(next_page="/"), name="login"),
     path("logout/", LogoutView.as_view(next_page="/"), name="logout"),
     path("signup/", views.signup, name="signup"),
+    path("basket/", views.basket, name="basket"),
+    path("basket/<int:pk>/", views.update, name="update"),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

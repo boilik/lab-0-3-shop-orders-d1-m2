@@ -8,7 +8,7 @@
 <header><nav class="wrap">
 <a href="/" class="logo">полка<span>.</span></a>
 <a href="/">Каталог</a>
-<div class="links">{% block actions %}{% endblock %}
+<div class="links"><a href="/basket/">Корзина · {{ request.session.basket|length }}</a>
 {% if user.is_authenticated %}
 {% if user.is_staff %}<a href="/admin/">Управление</a>{% endif %}
 <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Выйти · {{ user.username }}</button></form>

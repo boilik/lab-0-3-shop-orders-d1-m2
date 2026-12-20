@@ -9,6 +9,9 @@
 <h1>{{ book.title }}</h1><h2>{{ book.authors.all|join:", " }}</h2>
 <p>{{ book.publisher }}, {{ book.year }}</p><p>{{ book.description }}</p>
 <h2>{{ book.price|floatformat:"-2g" }} ₽</h2>
-{% if book.stock %}<p>В наличии: {{ book.stock }} шт.</p>{% block add %}{% endblock %}
+{% if book.stock %}<p>В наличии: {{ book.stock }} шт.</p><form action="{% url 'update' book.pk %}" method="post">
+{% csrf_token %}
+<input name="quantity" type="number" min="1" max="{{ book.stock }}" value="1" aria-label="Количество">
+<button>В корзину</button></form>
 {% else %}<p>Нет в наличии</p>{% endif %}
 </div></article>{% endblock %}
