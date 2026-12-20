@@ -14,4 +14,5 @@ urlpatterns = [
     path("signup/", views.signup, name="signup"),
     path("basket/", views.basket, name="basket"),
     path("basket/<int:pk>/", views.update, name="update"),
+    path("basket/code/", views.apply_code, name="apply_code"),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

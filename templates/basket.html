@@ -13,5 +13,14 @@
 <b>{{ row.total }} ₽</b>
 </div>
 {% empty %}<p>Ваша корзина пуста. <a href="/">Перейти к книгам →</a></p>{% endfor %}
-{% if rows %}<h2>Сумма книг · {{ total }} ₽</h2>{% endif %}
+{% if rows %}<h2>Сумма книг · {{ total }} ₽</h2>
+<form method="post" action="/basket/code/" class="row">{% csrf_token %}
+<input name="code" placeholder="Промокод" aria-label="Промокод" maxlength="30" value="{{ code }}">
+<button>Применить</button>
+{% if code %}<button name="remove" value="1">Снять скидку</button>{% endif %}
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if code %}<p>Скидка {{ code }} · {{ saving }} ₽</p>{% endif %}
+<h2>К оплате · {{ due }} ₽</h2>
+{% endif %}
 {% endblock %}

@@ -1,3 +1,4 @@
+from .promotions import promotion, OrderError
 from django.views.decorators.http import require_POST
 from decimal import Decimal
 from django.contrib import messages
@@ -54,7 +55,13 @@ def basket_data(request):
         quantity = cart[str(book.pk)]
         rows.append({"book": book, "quantity": quantity, "total": book.price * quantity})
     total = sum((row["total"] for row in rows), Decimal("0"))
-    return {"rows": rows, "total": total}
+    code = request.session.get("promo", "")
+    discount, error = Decimal("0"), ""
+    try:
+        _, discount = promotion(code, total)
+    except OrderError as exc:
+        error = str(exc)
+    return dict(rows=rows, total=total, code=code, saving=discount, due=total-discount, error=error)
 
 
 def basket(request):
@@ -82,4 +89,26 @@ def update(request, pk):
     request.session["basket"] = cart
     if not cart:
         request.session.pop("promo", None)
+    return redirect("basket")
+
+
+@require_POST
+def apply_code(request):
+    code = request.POST.get("code", "").strip().upper()
+    data = basket_data(request)
+    if request.POST.get("remove"):
+        request.session.pop("promo", None)
+        messages.info(request, "Промокод удалён.")
+    elif not data["rows"]:
+        messages.error(request, "Корзина пуста.")
+    elif not code or len(code) > 30:
+        messages.error(request, "Введите код длиной до 30 символов.")
+    else:
+        try:
+            promotion(code, data["total"])
+        except OrderError as exc:
+            messages.error(request, str(exc))
+        else:
+            request.session["promo"] = code
+            messages.success(request, "Промокод применён.")
     return redirect("basket")
