@@ -1,0 +1,2 @@
+{% load static %}
+<img alt="Обложка «{{ book.title }}»" src="{% if book.image %}{{ book.image.url }}{% else %}{% static book.cover %}{% endif %}">

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} · Полка{% endblock %}
+{% block content %}
+<a href="/">← Каталог</a>
+<article class="split">
+<div class="shelf">{% include "cover.html" %}</div>
+<div>
+<small>{{ book.genre }} · {{ book.get_age_display }}</small>
+<h1>{{ book.title }}</h1><h2>{{ book.authors.all|join:", " }}</h2>
+<p>{{ book.publisher }}, {{ book.year }}</p><p>{{ book.description }}</p>
+<h2>{{ book.price|floatformat:"-2g" }} ₽</h2>
+{% if book.stock %}<p>В наличии: {{ book.stock }} шт.</p>{% block add %}{% endblock %}
+{% else %}<p>Нет в наличии</p>{% endif %}
+</div></article>{% endblock %}

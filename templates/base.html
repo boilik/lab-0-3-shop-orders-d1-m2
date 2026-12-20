@@ -1,0 +1,18 @@
+{% load static %}
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Полка · Книжный магазин{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'shop.css' %}">
+</head><body>
+<header><nav class="wrap">
+<a href="/" class="logo">полка<span>.</span></a>
+<a href="/">Каталог</a>
+<div class="links">{% block actions %}{% endblock %}</div>
+</nav></header>
+<main class="wrap">
+{% for message in messages %}<p role="status" class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer class="wrap">Полка · Учебный книжный магазин</footer>
+</body></html>

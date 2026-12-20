@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero"><small>КНИЖНЫЙ МАГАЗИН</small><h1>Выберите книгу</h1></div>
+{% block filters %}{% endblock %}
+<div class="head"><h2>Каталог</h2><span>Найдено книг: {{ page.paginator.count }}</span></div>
+<section class="grid">
+{% for book in page %}
+<a href="{% url 'book' book.pk %}" class="tile">
+<div class="shelf">{% include "cover.html" %}<small>{{ book.get_age_display }}</small></div>
+<div class="head"><strong>{{ book.title }}</strong><b>{{ book.price|floatformat:"-2g" }} ₽</b></div>
+<span>{{ book.authors.all|join:", " }}</span>
+{% if not book.stock %}<em>Нет в наличии</em>{% endif %}
+</a>
+{% empty %}<p>Книги не найдены. <a href="/">Сбросить фильтры</a></p>{% endfor %}
+</section>
+{% if page.has_other_pages %}
+<div class="pages">{% for i in page.paginator.page_range %}
+<a href="{% querystring page=i %}" {% if i == page.number %}aria-current="page"{% endif %}>{{ i }}</a>
+{% endfor %}</div>
+{% endif %}
+{% endblock %}
