@@ -59,3 +59,42 @@ class Book(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class Order(models.Model):
+    class Status(models.TextChoices):
+        NEW = "new", "Новый"
+        CONFIRMED = "confirmed", "Подтверждён"
+        SHIPPED = "shipped", "В доставке"
+        DONE = "done", "Выполнен"
+        CANCELLED = "cancelled", "Отменён"
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, models.PROTECT, related_name="orders")
+    recipient = models.CharField("Получатель", max_length=120)
+    phone = models.CharField("Телефон", max_length=30)
+    address = models.CharField("Адрес доставки", max_length=250)
+    created = models.DateTimeField("Создан", auto_now_add=True)
+    status = models.CharField("Статус", max_length=12, choices=Status.choices, default=Status.NEW)
+
+    class Meta:
+        ordering = ["-pk"]
+        verbose_name = "заказ"
+        verbose_name_plural = "Заказы"
+
+    def __str__(self):
+        return f"Заказ №{self.pk}"
+
+
+class Item(models.Model):
+    order = models.ForeignKey(Order, models.CASCADE, related_name="items")
+    book = models.ForeignKey(Book, models.PROTECT)
+    quantity = models.PositiveIntegerField()
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+
+    class Meta:
+        verbose_name_plural = "Позиции"
+        constraints = [models.UniqueConstraint(fields=["order", "book"], name="one_book_per_order")]
+
+    @property
+    def total(self):
+        return self.quantity * self.price
