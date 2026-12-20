@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="narrow"><h1>Регистрация</h1>
+<p>Для покупки книг 18+ укажите дату рождения.</p>
+<form class="panel" method="post" novalidate>{% csrf_token %}{{ form.as_p }}<button>Создать аккаунт</button></form>
+</section>{% endblock %}

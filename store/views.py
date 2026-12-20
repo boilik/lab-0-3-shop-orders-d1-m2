@@ -1,3 +1,7 @@
+from django.contrib import messages
+from django.contrib.auth import login
+from django.shortcuts import redirect
+from accounts.forms import SignupForm
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, render
 from django.db.models import Q
@@ -30,3 +34,12 @@ def catalog(request):
         "genres": Genre.objects.all(), "authors": Author.objects.all(),
         "years": Book.objects.values_list("year", flat=True).distinct().order_by("-year"),
     })
+
+
+def signup(request):
+    form = SignupForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        login(request, form.save())
+        messages.success(request, "Добро пожаловать на Полку!")
+        return redirect("catalog")
+    return render(request, "signup.html", {"form": form})

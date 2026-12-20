@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="narrow"><h1>Вход</h1>
+<form class="panel" method="post">{% csrf_token %}{{ form.as_p }}
+<input type="hidden" name="next" value="{{ next }}"><button>Войти</button></form>
+<a href="/signup/">Создать аккаунт →</a></section>{% endblock %}

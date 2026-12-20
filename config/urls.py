@@ -1,3 +1,4 @@
+from django.contrib.auth.views import LoginView, LogoutView
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
@@ -8,4 +9,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", views.catalog, name="catalog"),
     path("books/<int:pk>/", views.detail, name="book"),
+    path("login/", LoginView.as_view(next_page="/"), name="login"),
+    path("logout/", LogoutView.as_view(next_page="/"), name="logout"),
+    path("signup/", views.signup, name="signup"),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

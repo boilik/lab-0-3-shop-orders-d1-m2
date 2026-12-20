@@ -8,7 +8,11 @@
 <header><nav class="wrap">
 <a href="/" class="logo">полка<span>.</span></a>
 <a href="/">Каталог</a>
-<div class="links">{% block actions %}{% endblock %}</div>
+<div class="links">{% block actions %}{% endblock %}
+{% if user.is_authenticated %}
+{% if user.is_staff %}<a href="/admin/">Управление</a>{% endif %}
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Выйти · {{ user.username }}</button></form>
+{% else %}<a href="{% url 'login' %}">Войти</a><a href="{% url 'signup' %}">Регистрация</a>{% endif %}</div>
 </nav></header>
 <main class="wrap">
 {% for message in messages %}<p role="status" class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}
