@@ -70,6 +70,14 @@ class Order(models.Model):
         CANCELLED = "cancelled", "Отменён"
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, models.PROTECT, related_name="orders")
+    promo = models.ForeignKey("Promo", models.PROTECT, blank=True, null=True)
+    code = models.CharField("Код", max_length=30, blank=True)
+    discount = models.DecimalField("Скидка", max_digits=14, decimal_places=2, default=0)
+
+    @property
+    def total(self):
+        return sum(item.total for item in self.items.all()) - self.discount
+
     recipient = models.CharField("Получатель", max_length=120)
     phone = models.CharField("Телефон", max_length=30)
     address = models.CharField("Адрес доставки", max_length=250)
@@ -98,3 +106,26 @@ class Item(models.Model):
     @property
     def total(self):
         return self.quantity * self.price
+
+
+class Promo(models.Model):
+    code = models.CharField("Код", max_length=30, unique=True)
+    kind = models.CharField("Тип", max_length=10, choices=[("percent", "%"), ("fixed", "₽")])
+    amount = models.DecimalField("Размер", max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))])
+    starts = models.DateTimeField("Начало", default=timezone.now)
+    ends = models.DateTimeField("Окончание")
+    limit = models.PositiveIntegerField("Лимит")
+    used = models.PositiveIntegerField("Применён", default=0, editable=False)
+    minimum = models.DecimalField("Минимум", max_digits=12, decimal_places=2, default=0)
+    active = models.BooleanField("Активен", default=True)
+
+    def save(self, *args, **kwargs):
+        self.code = self.code.strip().upper()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.code
+
+    class Meta:
+        verbose_name_plural = "Промокоды"
+        constraints = [models.CheckConstraint(condition=models.Q(used__lte=models.F("limit")), name="promo_usage_limit")]
