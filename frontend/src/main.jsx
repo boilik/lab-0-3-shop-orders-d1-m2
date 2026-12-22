@@ -1,13 +1,16 @@
-import {Suspense, useState} from 'react'
+import {lazy, Suspense, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {BrowserRouter, Routes, Route, Outlet, Link, NavLink, useLocation} from 'react-router'
 import {AccountProvider, Access, Guard, useAccount} from './Account'
 import {Boundary, Missing} from './ui'
 import {Catalog, Details} from './Catalog'
 import {BasketProvider, Counter, Add, Basket} from './Basket'
-import Orders, {Receipt} from './Orders'
-import EditBook from './EditBook'
 import './theme.css'
+
+const Orders = lazy(() => import('./Orders'))
+const Receipt = lazy(() => import('./Orders').then(module => ({default: module.Receipt})))
+const Promos = lazy(() => import('./Promos'))
+const EditBook = lazy(() => import('./EditBook'))
 
 const action = book => <Add book={book}/>
 
@@ -35,6 +38,7 @@ function Layout({staff = false}) {
         <NavLink to="/staff/orders">Заказы</NavLink>
         <NavLink to="/staff/books">Книги</NavLink>
         
+        <NavLink to="/staff/promos">Промокоды</NavLink>
         <Link to="/">Витрина</Link>
       </> : <>
         <NavLink to="/">Каталог</NavLink>
@@ -69,6 +73,7 @@ function App() {
     </Route>
     <Route element={<Guard staff/>}>
       <Route path="staff" element={<Layout staff/>}>
+        <Route path="promos" element={<Promos/>}/>
         <Route path="books" element={<Catalog staff/>}/>
         <Route path="books/:id" element={<EditBook/>}/>
         <Route path="orders" element={<Orders staff/>}/>
