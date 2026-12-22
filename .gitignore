@@ -4,4 +4,15 @@ __pycache__/
 db.sqlite3*
 media/
 .secret
-.env
+.env*
+!.env.example
+node_modules/
+dist/
+.expo/
+*.apk
+*.jks
+*.keystore
+android/
+ios/
+playwright-report/
+test-results/
