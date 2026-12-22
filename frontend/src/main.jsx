@@ -4,7 +4,12 @@ import {BrowserRouter, Routes, Route, Outlet, Link, NavLink, useLocation} from '
 import {AccountProvider, Access, Guard, useAccount} from './Account'
 import {Boundary, Missing} from './ui'
 import {Catalog, Details} from './Catalog'
+import {BasketProvider, Counter, Add, Basket} from './Basket'
+import Orders, {Receipt} from './Orders'
+import EditBook from './EditBook'
 import './theme.css'
+
+const action = book => <Add book={book}/>
 
 const theme = localStorage.getItem('polka.theme')
 if (theme) document.documentElement.dataset.theme = theme
@@ -29,10 +34,12 @@ function Layout({staff = false}) {
       {staff ? <>
         <NavLink to="/staff/orders">Заказы</NavLink>
         <NavLink to="/staff/books">Книги</NavLink>
-        <NavLink to="/staff/promos">Промокоды</NavLink>
+        
         <Link to="/">Витрина</Link>
       </> : <>
         <NavLink to="/">Каталог</NavLink>
+        <Counter/>
+        <NavLink to="/orders">Личный кабинет</NavLink>
         {user?.role === 'manager' && <Link to="/staff/orders">Рабочее место</Link>}
       </>}
       <Mode/>
@@ -48,21 +55,30 @@ function Layout({staff = false}) {
 function App() {
   return <Routes>
     <Route element={<Layout/>}>
-      <Route index element={<Catalog/>}/>
-      <Route path="books/:id" element={<Details/>}/>
-      <Route path="login" element={<Access/>}/>
+      <Route index element={<Catalog action={action}/>}/>
+      <Route path="books/:id" element={<Details action={action}/>}/>
+      <Route path="cart" element={<Basket/>}/>
+      <Route element={<Guard/>}>
+        <Route path="checkout" element={<Basket checkout/>}/>
+        <Route path="orders" element={<Orders/>}/>
+        <Route path="orders/:id" element={<Receipt/>}/>
+      </Route>
+      <Route path="login"  element={<Access/>}/>
       <Route path="register" element={<Access register/>}/>
       <Route path="*" element={<Missing/>}/>
     </Route>
     <Route element={<Guard staff/>}>
       <Route path="staff" element={<Layout staff/>}>
         <Route path="books" element={<Catalog staff/>}/>
-        <Route path="*" element={<p>Рабочее место</p>}/>
+        <Route path="books/:id" element={<EditBook/>}/>
+        <Route path="orders" element={<Orders staff/>}/>
+        <Route path="orders/:id" element={<Receipt staff/>}/>
+        <Route path="*" element={<Missing/>}/>
       </Route>
     </Route>
   </Routes>
 }
 
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter><AccountProvider><App/></AccountProvider></BrowserRouter>
+  <BrowserRouter><AccountProvider><BasketProvider><App/></BasketProvider></AccountProvider></BrowserRouter>
 )
