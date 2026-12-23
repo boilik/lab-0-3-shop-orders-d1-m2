@@ -18,6 +18,16 @@ export function BasketProvider({children}) {
     return empty
   })
   useEffect(() => { localStorage.setItem(key,JSON.stringify(cart)) }, [cart])
+  useEffect(() => {
+    // Обновляем сведения об изданиях в ранее сохранённой корзине.
+    const items = JSON.parse(localStorage.getItem(key) || 'null')?.items || []
+    Promise.all(items.map(item => api('books/'+item.id+'/'))).then(books => {
+      if (!books.length) return
+      set(current => ({...current,items:current.items.map(item => ({
+        ...item, ...books.find(book => book.id === item.id)
+      }))}))
+    }).catch(() => { /* При недоступном API оставляем сохранённый состав. */ })
+  }, [])
   function adjust(book, quantity) {
     set(current => {
       const rest = current.items.filter(i => i.id !== book.id)
@@ -92,7 +102,7 @@ export function Basket({checkout = false}) {
     <div className="split">
       <section className="stack">
         {items.map(b => <div key={b.id} className="paper row spread">
-          <img className="thumb" src={host+b.picture} alt=""/>
+          {b.picture && <img className="thumb" src={host+b.picture} alt=""/>}
           <div><Link to={'/books/'+b.id}>{b.title}</Link><br/>{money(b.price)} × {b.quantity} · {b.age}+</div>
           {!checkout && <div className="row">
             <button className="bare" aria-label={'Уменьшить количество '+b.title} onClick={() => adjust(b,b.quantity-1)}>−</button>

@@ -17,10 +17,10 @@ class CatalogTests(TestCase):
 
     def test_seed_twice(self):
         call_command("seed_demo", stdout=StringIO())
-        self.assertEqual(Book.objects.count(), 24)
+        self.assertEqual(Book.objects.count(), 25)
 
     def test_russian_case(self):
-        self.assertContains(self.client.get("/", {"q": "СИНИЙ ЧАС"}), self.book.title)
+        self.assertContains(self.client.get("/", {"q": "ГЕРОЙ НАШЕГО ВРЕМЕНИ"}), self.book.title)
 
     def test_author_genre_year(self):
         params = dict(authors=self.book.authors.first().pk, genre=self.book.genre_id, year=self.book.year)

@@ -11,7 +11,7 @@ class OrderTests(APITestCase):
         call_command("seed_demo")
         cls.reader = User.objects.get(username="reader")
         cls.manager = User.objects.get(username="manager")
-        cls.book = Book.objects.get(title="Синий час")
+        cls.book = Book.objects.get(title="Герой нашего времени")
         cls.adult = Book.objects.filter(age=18, stock__gt=0).first()
 
     def setUp(self):

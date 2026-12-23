@@ -51,7 +51,7 @@ export function Catalog({staff = false, action}) {
       <div className="grid">{books.data.results.map(book =>
         <article key={book.id}>
           <Link to={(staff ? '/staff' : '') + '/books/' + book.id}>
-            <div className="cover"><img src={host + book.picture} alt=""/><span>{book.age}+</span></div>
+            <div className="cover">{book.picture ? <img src={host + book.picture} alt=""/> : <span>Нет обложки</span>}<span>{book.age}+</span></div>
             <h2>{book.title}</h2>
           </Link>
           <div className="muted">{book.author_names.join(', ')}</div>
@@ -72,7 +72,7 @@ export function Details({action}) {
   useTitle(book?.title || 'Книга')
   if (!book) return <Pending query={query}/>
   return <div className="detail">
-    <div className="cover"><img src={host + book.picture} alt={book.title}/></div>
+    <div className="cover">{book.picture ? <img src={host + book.picture} alt={book.title}/> : <span>Нет обложки</span>}</div>
     <section>
       <Link to="/">Все книги</Link>
       <h1>{book.title}</h1>

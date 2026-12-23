@@ -28,18 +28,18 @@ class CatalogTests(APITestCase):
         self.assertEqual(self.client.get("/api/auth/me/").data["role"], "reader")
 
     def test_cyrillic(self):
-        data = self.client.get("/api/books/", {"q": "сИНиЙ ЧаС"}).data
-        self.assertEqual(data["results"][0]["title"], "Синий час")
+        data = self.client.get("/api/books/", {"q": "гЕРоЙ нАШЕГО"}).data
+        self.assertEqual(data["results"][0]["title"], "Герой нашего времени")
 
     def test_pagination(self):
         page = self.client.get("/api/books/?sort=price&page=2").data
-        self.assertEqual(page["count"], 24)
+        self.assertEqual(page["count"], 25)
         prices = [float(b["price"]) for b in page["results"]]
         self.assertEqual(len(prices), 8)
         self.assertEqual(sorted(prices), prices)
 
     def test_combined_filters(self):
-        b = Book.objects.get(title="Синий час")
+        b = Book.objects.get(title="Герой нашего времени")
         response = self.client.get("/api/books/", {
             "author": b.authors.first().pk, "genre": b.genre_id, "year": b.year, "age": b.age,
         })

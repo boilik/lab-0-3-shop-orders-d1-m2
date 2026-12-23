@@ -29,14 +29,14 @@ def customer(page):
     fill(page, username="book_" + uuid4().hex[:10], password="Demo-Cloud-210!",
          birth_date="2000-01-01")
     click(page, "Создать аккаунт")
-    page.get_by_placeholder("Название или автор").fill("сИНий")
+    page.get_by_placeholder("Название или автор").fill("гЕРой нашего")
     page.wait_for_url("**/?q=*")
     expect(page.locator("article")).to_have_count(1)
     page.get_by_label("Возраст").select_option("12")
     expect(page.locator("article")).to_have_count(1)
     copy = page.context.new_page()
     copy.goto(page.url)
-    expect(copy.get_by_text("Синий час", exact=True)).to_be_visible()
+    expect(copy.get_by_text("Герой нашего времени", exact=True)).to_be_visible()
     copy.close()
     capture(page, "filter")
     click(page, "В корзину")
@@ -88,4 +88,3 @@ if __name__ == "__main__":
         expect(buyer.get_by_text("Подтверждён", exact=True)).to_be_visible()
         print("Новый статус виден покупателю. Оба сценария пройдены.")
         browser.close()
-

@@ -40,7 +40,7 @@ class Book(models.Model):
     year = models.PositiveSmallIntegerField("Год")
     age = models.PositiveSmallIntegerField("Возраст", choices=[(n, f"{n}+") for n in (0, 6, 12, 16, 18)])
     image = models.ImageField("Фото", upload_to="covers/", blank=True)
-    cover = models.CharField("Обложка из static", max_length=90, default="covers/1.svg")
+    cover = models.CharField("Обложка из static", max_length=90, default="", blank=True)
     price = models.DecimalField("Цена", max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))])
     stock = models.PositiveIntegerField("Остаток", default=0)
     search = models.TextField(editable=False)

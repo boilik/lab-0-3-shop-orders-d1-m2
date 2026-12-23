@@ -26,7 +26,7 @@ class Edition(serializers.ModelSerializer):
         extra_kwargs = {"authors": {"allow_empty": False}, "image": {"write_only": True}}
 
     def get_picture(self, book):
-        return book.image.url if book.image else "/static/" + book.cover
+        return book.image.url if book.image else ("/static/" + book.cover if book.cover else None)
 
 
 class Options(generics.GenericAPIView):
