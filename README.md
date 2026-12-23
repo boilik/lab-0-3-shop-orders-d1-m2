@@ -26,7 +26,7 @@ POST | auth/token/ | Все | Пара JWT
 POST | auth/token/refresh/ | Все | Обновление access
 GET, PATCH | auth/me/ | После входа | Профиль, роль и изменение даты рождения
 GET | options/ | Все | Жанры, авторы, издательства
-GET | books/ | Все | Каталог с q, genre, age, sort (price, -price, title), page
+GET | books/ | Все | Каталог с q, genre, author, year, age, sort (price, -price, title), page
 GET | books/{id}/ | Все | Карточка
 POST | promo/check/ | Все | Предварительная скидка
 GET, POST | orders/ | После входа | Своя история и оформление
@@ -66,3 +66,92 @@ POST /api/staff/orders/1/status/
 - Р5. Сквозная проверка покупателя и сотрудника через Playwright.
 - Р6. Отложенная загрузка рабочего места и страниц заказов.
 - Р10. Системная тема и ручное переключение с сохранением выбора.
+
+## Запуск в Windows
+
+Проверено с Python 3.14 и Node.js 24. Команды для PowerShell выполняются от корня проекта в отдельных окнах. Django использует SQLite. Секретный ключ генерируется локально.
+
+~~~powershell
+cd backend
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo
+python manage.py check
+python manage.py makemigrations --check
+python manage.py test
+python manage.py runserver 127.0.0.1:8000
+~~~
+
+~~~powershell
+cd frontend
+npm ci
+npm run lint
+npm run build
+npm run dev -- --host 127.0.0.1
+~~~
+
+Откройте http://127.0.0.1:5173/. Пустой VITE_API_URL из frontend/.env.example включает работу через прокси Vite. Для прямого доступа скопируйте пример в .env.local и задайте адрес сервера без /api и без завершающего слеша.
+
+Для демонстрации есть 24 книги и два учебных пользователя. Повторный запуск seed_demo сохраняет остатки и пароли.
+
+Роль | Имя | Учебный пароль
+---|---|---
+Покупатель | reader | Books-demo-2026!
+Сотрудник | manager | Staff-demo-2026!
+
+Для проверки используйте LIST10 (10 %), PAGE300 (300 ₽ при сумме от 1 500 ₽), OLD (истёк). Скидка не превышает стоимость книг. Отмена возвращает книги на склад, число применений кода сохраняется. Адрес рабочего места — /staff/orders. При регистрации укажите дату рождения для книг 18+. Дату можно изменить в личном кабинете. Обложки и сведения о книгах учебные.
+
+## Проверка расширений
+
+**Р5.** Установите Playwright в активное окружение с Python. На компьютере с установленным Chrome вместо скачивания Chromium можно указать $env:BROWSER_CHANNEL="chrome". Выполните в третьем окне от корня проекта.
+
+~~~powershell
+.\backend\venv\Scripts\Activate.ps1
+python -m pip install playwright
+python -m playwright install chromium
+cd frontend
+python e2e.py
+~~~
+
+Одна команда python e2e.py при работающих Django и Vite проверяет два изолированных сеанса. Покупатель регистрируется, выбирает книгу «Синий час», повторяет поиск в новой вкладке, применяет LIST10 и оформляет заказ. Сотрудник подтверждает именно этот заказ. Покупатель видит результат в истории. Запускайте на свежей демонстрационной базе с доступным остатком, поскольку сценарий создаёт реальный учебный заказ.
+
+**Р6.** До применения React.lazy основной JavaScript занимал 283,02 кБ, после — 277,38 кБ. Сборка Vite вынесла в отдельные файлы Orders (3,20 кБ), EditBook (2,72 кБ) и Promos (2,28 кБ). Это размеры до gzip. Для ожидания модулей используется Suspense.
+
+**Р10.** По умолчанию цветовая схема следует за настройкой системы. Кнопка в шапке задаёт ручной выбор, который сохраняется в localStorage. Для проверки автоматического режима удалите ключ polka.theme и перезагрузите страницу.
+
+## Мобильное рабочее место
+
+МБ1–МБ9. Приложение на Expo SDK 58 для сотрудника. Два расширения — системная тёмная тема и серверная пагинация с подгрузкой через onEndReached. Чтобы увидеть вторую страницу, создайте больше восьми заказов. Вход сохраняется в SecureStore на Android. Веб-предпросмотр использует sessionStorage.
+
+Подключите телефон и компьютер к одной доверенной сети Wi-Fi. Узнайте IPv4 беспроводного адаптера командой ipconfig. Замените пример 192.168.1.100 своим адресом в BOOK_HOST и mobile/.env.local. Не используйте localhost на телефоне. Остановите обычный сервер Django и запустите в активном окружении из backend/.
+
+~~~powershell
+$env:BOOK_HOST="192.168.1.100"
+python manage.py runserver 0.0.0.0:8000
+~~~
+
+Проверьте на телефоне http://192.168.1.100:8000/api/books/. В другом окне из корня проекта выполните команды ниже. После копирования укажите правильный адрес в .env.local.
+
+~~~powershell
+cd mobile
+npm ci
+Copy-Item .env.example .env.local
+notepad .env.local
+npx expo lint
+npx expo-doctor
+npx expo start
+~~~
+
+Откройте проект через Expo Go для разработки. Для защиты нужна отдельная сборка. С установленными JDK 17, Android SDK, NDK и CMake, переменными JAVA_HOME и ANDROID_HOME остановите Metro и выполните из mobile/ для телефона arm64.
+
+~~~powershell
+npx expo prebuild --platform android
+cd android
+.\gradlew.bat assembleRelease -PreactNativeArchitectures=arm64-v8a --max-workers=2
+~~~
+
+Файл android/app/build/outputs/apk/release/app-release.apk устанавливается на Android. После смены адреса в .env.local APK нужно собрать заново. Учебная сборка допускает HTTP в доверенной сети. Для рабочей среды потребуются HTTPS и собственный ключ подписи.
+
+Войдите как manager. Выберите новый заказ, подтвердите переход в системном диалоге и проверьте его на сайте. В профиле проверьте PAGE300 при 500 и 1600 ₽. После перезапуска проверьте сохранение входа. Для проверки ошибки сети остановите Django, обновите список и нажмите «Повторить» после запуска сервера.
