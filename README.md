@@ -148,9 +148,12 @@ npx expo start
 
 ~~~powershell
 npx expo prebuild --platform android
+node prepare-android.js
 cd android
 .\gradlew.bat assembleRelease -PreactNativeArchitectures=arm64-v8a --max-workers=2
 ~~~
+
+Команда node prepare-android.js задаёт в CMake ограничение длины пути до объектного файла. Это позволяет Ninja собрать библиотеки жестов на Windows. После повторного prebuild её можно запускать ещё раз.
 
 Файл android/app/build/outputs/apk/release/app-release.apk устанавливается на Android. После смены адреса в .env.local APK нужно собрать заново. Учебная сборка допускает HTTP в доверенной сети. Для рабочей среды потребуются HTTPS и собственный ключ подписи.
 
