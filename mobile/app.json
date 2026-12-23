@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Полка · Заказы",
+    "slug": "polka-orders",
+    "version": "2.0.0",
+    "scheme": "polkaorders",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "ru.nsuem.kolpakova"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ]
+  }
+}
