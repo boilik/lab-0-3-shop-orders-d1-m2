@@ -1,7 +1,7 @@
 import {Platform} from 'react-native'
 import {read,write} from './vault'
 
-const base = Platform.OS === 'web' ? 'http://127.0.0.1:8000' : process.env.EXPO_PUBLIC_API_URL
+export const base = Platform.OS === 'web' ? 'http://127.0.0.1:8000' : process.env.EXPO_PUBLIC_API_URL
 export const states = {
   new:'Новый',confirmed:'Подтверждён',shipped:'В доставке',done:'Выполнен',cancelled:'Отменён'
 }

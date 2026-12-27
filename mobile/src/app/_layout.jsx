@@ -17,8 +17,7 @@ export default function Root() {
     try {
       if (await read()) {
         const profile = await request('auth/me/')
-        if (profile.role === 'manager') set(profile)
-        else await write(null)
+        set(profile)
       }
     } catch (e) { fail(e.message) }
     finally { check(false) }
@@ -35,7 +34,6 @@ export default function Root() {
     await write(await request('auth/token/', credentials))
     try {
       const me = await request('auth/me/')
-      if (me.role !== 'manager') throw Error('Для работы с заказами нужен аккаунт сотрудника.')
       set(me)
     } catch (e) {
       await write(null)
@@ -54,7 +52,10 @@ export default function Root() {
       <Stack.Protected guard={!user}>
         <Stack.Screen name="login" options={{headerShown:false}}/>
       </Stack.Protected>
-      <Stack.Protected guard={!!user}>
+      <Stack.Protected guard={user?.role === 'reader'}>
+        <Stack.Screen name="shop" options={{headerShown:false}}/>
+      </Stack.Protected>
+      <Stack.Protected guard={user?.role === 'manager'}>
         <Stack.Screen name="(tabs)" options={{headerShown:false}}/>
         <Stack.Screen name="orders/[id]" options={{title:'Состав заказа'}}/>
       </Stack.Protected>

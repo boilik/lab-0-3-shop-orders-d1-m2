@@ -22,7 +22,7 @@ export default function Login() {
   return <SafeAreaView style={{flex:1}}>
     <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==='ios'?'padding':'height'}>
       <ScrollView contentContainerStyle={[s.stack,{justifyContent:'center'}]} keyboardShouldPersistTaps="handled">
-        <T big>Полка · Заказы</T><T>Вход для сотрудников</T>
+        <T big>Полка</T><T>Книжный магазин · Вход</T>
         <T>Логин</T>
         <TextInput style={style} value={username} onChangeText={name} accessibilityLabel="Логин"
           autoCorrect={false} autoCapitalize="none" autoComplete="username" returnKeyType="next"/>

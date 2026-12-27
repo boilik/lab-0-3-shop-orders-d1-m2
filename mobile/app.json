@@ -2,10 +2,11 @@
   "expo": {
     "name": "Полка · Заказы",
     "slug": "polka-orders",
-    "version": "2.0.0",
+    "version": "2.2.0",
     "scheme": "polkaorders",
     "userInterfaceStyle": "automatic",
     "android": {
+      "versionCode": 2,
       "package": "ru.nsuem.kolpakova"
     },
     "plugins": [
